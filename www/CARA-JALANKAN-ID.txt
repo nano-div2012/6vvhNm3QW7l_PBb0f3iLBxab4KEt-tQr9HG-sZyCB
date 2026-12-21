@@ -1,0 +1,31 @@
+CARA MENJALANKAN (V8.3) — SATU SERVER, SEMUA PERANGKAT
+=======================================================
+1) ISI ENV.txt  (buka dengan Notepad / nano)
+   PTLA, PTLC, DOMAIN = data panel Pterodactyl-mu
+   OWNER_PASSWORD     = GANTI dengan password kuat
+   PTERO_NEST_ID / PTERO_EGG_ID / PTERO_LOCATION_ID / PTERO_EMAIL_DOMAIN = sesuai panelmu
+
+2) JALANKAN
+   Android (Termux) :  pkg install nodejs unzip -y
+                       unzip AZKASIKECILXZZ-CREATE-PANEL-V8.3-RUN.zip -d azka && cd azka
+                       sh start.sh
+   Windows          :  instal Node.js, lalu klik dua kali start.bat
+   VPS / Linux      :  sh start.sh      (agar jalan terus: pm2 start server.js --name azka)
+   Panel Pterodactyl:  egg Node.js, startup file = server.js
+
+3) BUKA DI PERANGKAT LAIN
+   Setelah jalan, terminal menampilkan alamat seperti  http://192.168.1.5:3000
+   - Satu WiFi : buka alamat itu di HP lain (login Owner: Azkasikecilxzz).
+   - Beda jaringan / dari mana saja : server harus punya alamat internet
+     (VPS/hosting, atau tunnel gratis misalnya Cloudflare Tunnel:
+      cloudflared tunnel --url http://localhost:3000 ). Alamat https yang
+      muncul itulah yang dibuka di semua HP.
+   Aplikasi dibuka dari alamat server itu sudah otomatis tersambung, tanpa
+   pengaturan tambahan. Untuk APK, isi alamat server di Atur Backend / azka-api-base.
+
+4) CEK  : buka  alamat-server/api/health  -> "ready": true artinya panel tersambung.
+
+CATATAN
+- Semua akun ada di folder data/ . Jangan dihapus; backup data/db.json.
+- Jika HP/PC yang menjalankan mati, aplikasi tidak bisa login di perangkat lain.
+  Untuk pemakaian terus-menerus, pakai VPS atau hosting.
